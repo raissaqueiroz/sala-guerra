@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sala de Guerra — Premium</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app" role="application" aria-label="Sala de Guerra">
+    <header>
+      <div class="logo">SG</div>
+      <div>
+        <h1>SALA DE GUERRA</h1>
+        <p class="lead">Painel rápido — crie, edite datas, marque atrasos e some os UTC.</p>
+      </div>
+    </header>
+
+    <!-- form -->
+    <div class="form" role="form" aria-label="Adicionar tarefa">
+      <input id="title" class="input" placeholder="Título da tarefa (ex: Revisar PR #42)" />
+      <input id="utc" class="input-number" type="number" min="1" placeholder="UTC" />
+      <button class="btn" onclick="addTask()" title="Adicionar tarefa">Adicionar</button>
+      <button class="btn secondary" onclick="clearAll()" title="Limpar tudo">Limpar</button>
+    </div>
+
+    <!-- filtros -->
+    <div class="controls" role="region" aria-label="Filtros e resumo">
+      <div class="controls-left">
+        <select id="filterStatus" class="select" onchange="load()">Status: Todos</select>
+        <select id="filterDate" class="select" onchange="load()">Data: Todas</select>
+      </div>
+
+      <div class="summary" aria-live="polite">
+        <div>Visíveis: <strong id="visibleCount">0</strong></div>
+        <div>Total UTC (visíveis): <strong id="visibleUTC">0</strong></div>
+        <div>Total Horas (visíveis): <strong id="visibleH">0h</strong></div>
+      </div>
+    </div>
+
+    <!-- list -->
+    <div class="list" id="taskList" aria-live="polite"></div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
